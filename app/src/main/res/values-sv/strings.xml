@@ -85,7 +85,7 @@
     <string name="regex_name">\u2022 Regex namn</string>
     <string name="statistics">Statistik</string>
     <string name="length">L\u00E4ngd</string>
-    <string name="unique_chars">Unique characters</string>
+    <string name="unique_chars">Unika tecken</string>
     <string name="uppercase">Stora bokst\u00E4ver</string>
     <string name="lowercase">L\u00E4gre fall</string>
     <string name="numbers">Siffror</string>
@@ -113,21 +113,21 @@
     <string name="wordlist">Ordlista</string>
     <string name="eff_long">EFF lång</string>
     <string name="eff_short_1">EFF kort (minnesvärd)</string>
-    <string name="eff_short_2">EFF short (typo-tolerant)</string>
+    <string name="eff_short_2">EFF kort (stavfel-tolerant)</string>
     <string name="capitalize">Kapitalisera</string>
-    <string name="number_position">Number position</string>
-    <string name="start_of_word">Start of word</string>
-    <string name="end_of_word">End of word</string>
+    <string name="number_position">Nummerposition</string>
+    <string name="start_of_word">Början av ord</string>
+    <string name="end_of_word">Slut på ord</string>
     <!--#########################################################################################-->
 
     <!--Passphrase details fragment-->
     <string name="total">Total</string>
-    <string name="per_word">Per word</string>
-    <string name="avg_word_length">Average word length</string>
-    <string name="longest_word">Longest word</string>
-    <string name="longest_word_length">Longest word length</string>
-    <string name="shortest_word">Shortest word</string>
-    <string name="shortest_word_length">Shortest word length</string>
+    <string name="per_word">Per ord</string>
+    <string name="avg_word_length">Genomsnittlig ordlängd</string>
+    <string name="longest_word">Längsta ord</string>
+    <string name="longest_word_length">Längsta ordlängd</string>
+    <string name="shortest_word">Kortaste ord</string>
+    <string name="shortest_word_length">Kortaste ordlängd</string>
     <!--#########################################################################################-->
 
     <!--Settings fragment-->
@@ -136,7 +136,7 @@
     <string name="theme">Tema</string>
     <string name="material_you">Material You\n(kr\u00E4ver omstart av app)</string>
     <string name="privacy">Integritet</string>
-    <string name="clear_copied_items_after">Clear copied items after</string>
+    <string name="clear_copied_items_after">Rensa kopierade objekt efter</string>
     <string name="time_15_sec">15 sekunder</string>
     <string name="time_30_sec">30 sekunder</string>
     <string name="time_45_sec">45 sekunder</string>
@@ -166,11 +166,9 @@
     <string name="done">Klar</string>
     <string name="proceed">Fortsätt</string>
     <!--Developer verification warning-->
-    <string name="dev_verf_warn_desc">Google has announced that starting from 2026/2027, all apps on certified Android devices will require the developers to submit personal identity details directly to Google.
-        \n
-        \nSince the developers of this app do not agree to this requirement, this app may no longer work on certified Android devices <b>after that time</b>.</string>
-    <string name="solutions">Solutions</string>
-    <string name="do_not_show_again">Don\'t show this again</string>
+    <string name="dev_verf_warn_desc">Google har annonserat att det från och med 2026/2027 kommer att krävas att utvecklare av alla appar på certifierade Android-enheter lämnar personliga identitetsuppgifter direkt till Google\n\nEftersom utvecklarna av den här appen inte godkänner detta krav kanske den här appen inte längre fungerar på certifierade Android-enheter <b>efter den tiden</b>.</string>
+    <string name="solutions">Lösningar</string>
+    <string name="do_not_show_again">Visa inte detta igen</string>
     <!--Test multiple passwords-->
     <string name="test_multi_pwds">Testa flera l\u00F6senord</string>
     <string name="add">L\u00E4gg till</string>
