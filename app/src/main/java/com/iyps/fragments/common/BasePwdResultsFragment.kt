@@ -589,6 +589,10 @@ abstract class BasePwdResultsFragment : Fragment() {
                         "\n\u2022 ${getString(R.string.shortest_word_length)}: ${numberFmt.format(shortestWord!!.length)}"
                     )
                 }
+            
+            fragmentBinding.copyChipGroup.forEach {
+                (it as? Chip)?.isEnabled = true
+            }
         }
     }
     

@@ -28,6 +28,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.text.buildSpannedString
 import androidx.core.text.inSpans
 import androidx.fragment.app.FragmentManager
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.BaseTransientBottomBar
 import com.google.android.material.snackbar.Snackbar
@@ -49,6 +50,10 @@ import kotlin.time.Duration.Companion.milliseconds
 class UiUtils {
     
     companion object : KoinComponent {
+        
+        private const val ANIM_DURATION = 180L
+        private const val ANIM_SLIDE_OFFSET_DP = 5f
+        private val ANIM_INTERPOLATOR = FastOutSlowInInterpolator()
         
         fun setAppTheme(selectedTheme: Int) {
             when(selectedTheme) {
@@ -87,10 +92,10 @@ class UiUtils {
         }
         
         fun MaterialTextView.setGenTextWithColor(generatedString: String, isPassphrase: Boolean = false) {
-            val digitColor = context.resources.getColor(R.color.color_number, context.theme)
-            val specCharsColor = context.resources.getColor(R.color.color_specChars, context.theme)
+            val digitColor = resources.getColor(R.color.color_number, context.theme)
+            val specCharsColor = resources.getColor(R.color.color_specChars, context.theme)
             val defaultColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface)
-            text =
+            val newText =
                 buildSpannedString {
                     generatedString.forEach { char ->
                         val color =
@@ -104,6 +109,25 @@ class UiUtils {
                         }
                     }
                 }
+            val slideOffsetPx = ANIM_SLIDE_OFFSET_DP * resources.displayMetrics.density
+            
+            animate().cancel()
+            animate()
+                .alpha(0f)
+                .translationY(-slideOffsetPx)
+                .setDuration(ANIM_DURATION)
+                .setInterpolator(ANIM_INTERPOLATOR)
+                .withEndAction {
+                    text = newText
+                    translationY = slideOffsetPx // Start pos
+                    animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setDuration(ANIM_DURATION)
+                        .setInterpolator(ANIM_INTERPOLATOR)
+                        .start()
+                }
+                .start()
         }
         
         fun showSnackbar(coordinatorLayout: CoordinatorLayout,

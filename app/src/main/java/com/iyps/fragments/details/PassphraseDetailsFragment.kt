@@ -80,7 +80,7 @@ class PassphraseDetailsFragment : BasePwdResultsFragment() {
             testMultipleFab.isVisible = false
             topPasswordBox.hint = getString(R.string.passphrase)
             topPasswordText.apply {
-                // Remove 128 chars limit
+                // Remove 256 chars limit
                 filters = filters.filterNot { it is InputFilter.LengthFilter }.toTypedArray()
                 
                 setText(passphrase)
