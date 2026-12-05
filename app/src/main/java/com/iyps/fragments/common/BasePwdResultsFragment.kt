@@ -30,9 +30,11 @@ import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.text.HtmlCompat
+import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.chip.Chip
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.textview.MaterialTextView
@@ -135,8 +137,10 @@ abstract class BasePwdResultsFragment : Fragment() {
     private val graphString by lazy { getString(R.string.graph) }
     private val turnsString by lazy { getString(R.string.turns) }
     private val regexNameString by lazy { getString(R.string.regex_name) }
+    
     private val numberFmt by inject<NumberFormat>()
     protected var isPassphrase = false
+    protected var isCopyChipGroupEnabled = false
     protected lateinit var clipboardManager: ClipboardManager
     
     private companion object {
@@ -430,7 +434,12 @@ abstract class BasePwdResultsFragment : Fragment() {
     @SuppressLint("SetTextI18n")
     protected fun displayPwdResults(password: CharSequence) {
         lifecycleScope.launch {
-            val strength = get<Zxcvbn>().measure(password)
+            fragmentBinding.progressIndicator.show()
+            
+            val strength =
+                withContext(Dispatchers.Default) {
+                    get<Zxcvbn>().measure(password)
+                }
             val crackTimesDisplay = strength.crackTimesDisplay
             val crackTimeSeconds = strength.crackTimeSeconds
             
@@ -507,6 +516,15 @@ abstract class BasePwdResultsFragment : Fragment() {
                             "\n\u2022 ${getString(R.string.spaces)}: ${numberFmt.format(statsList[6])}"
                         )
                     }
+                
+                progressIndicator.hide()
+                
+                if (!isCopyChipGroupEnabled) {
+                    copyChipGroup.forEach {
+                        (it as? Chip)?.isEnabled = true
+                    }
+                    isCopyChipGroupEnabled = true
+                }
             }
         }
     }

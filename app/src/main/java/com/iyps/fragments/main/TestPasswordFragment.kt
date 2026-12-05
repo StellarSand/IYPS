@@ -145,9 +145,6 @@ class TestPasswordFragment : BasePwdResultsFragment() {
                         }
                         // If edit text is empty or cleared, reset everything
                         else {
-                            fragmentBinding.copyChipGroup.forEach {
-                                (it as? Chip)?.isEnabled = false
-                            }
                             resetDetails()
                         }
                     }
@@ -233,22 +230,10 @@ class TestPasswordFragment : BasePwdResultsFragment() {
     
     private fun resetDetails() {
         fragmentBinding.apply {
-            tenBGuessesStrength.text = naString
-            tenKGuessesStrength.text = naString
-            tenGuessesStrength.text = naString
-            hundredGuessesStrength.text = naString
-            tenBGuessesSubtitle.text = naString
-            tenKGuessesSubtitle.text = naString
-            tenGuessesSubtitle.text = naString
-            hundredGuessesSubtitle.text = naString
-            warningSubtitle.text = naString
-            suggestionsSubtitle.text = naString
-            guessesSubtitle.text = naString
-            orderMagnSubtitle.text = naString
-            orderMagnSubtitle.text = naString
-            entropySubtitle.text = naString
-            matchSequenceSubtitle.text = naString
-            statsSubtitle.text = naString
+            copyChipGroup.forEach {
+                (it as? Chip)?.isEnabled = false
+            }
+            isCopyChipGroupEnabled = false
             
             tenBGuessesStrengthMeter.apply {
                 setIndicatorColor(emptyMeterColor)
@@ -269,6 +254,23 @@ class TestPasswordFragment : BasePwdResultsFragment() {
                 setIndicatorColor(emptyMeterColor)
                 setProgressCompat(0, true)
             }
+            
+            tenBGuessesStrength.text = naString
+            tenKGuessesStrength.text = naString
+            tenGuessesStrength.text = naString
+            hundredGuessesStrength.text = naString
+            tenBGuessesSubtitle.text = naString
+            tenKGuessesSubtitle.text = naString
+            tenGuessesSubtitle.text = naString
+            hundredGuessesSubtitle.text = naString
+            warningSubtitle.text = naString
+            suggestionsSubtitle.text = naString
+            guessesSubtitle.text = naString
+            orderMagnSubtitle.text = naString
+            orderMagnSubtitle.text = naString
+            entropySubtitle.text = naString
+            matchSequenceSubtitle.text = naString
+            statsSubtitle.text = naString
         }
         
     }
