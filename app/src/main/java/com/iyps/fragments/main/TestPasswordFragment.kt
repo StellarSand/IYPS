@@ -26,6 +26,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.view.ContentInfoCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.forEach
@@ -62,11 +63,11 @@ import kotlin.time.Duration.Companion.milliseconds
 class TestPasswordFragment : BasePwdResultsFragment() {
     
     private lateinit var mainActivity: MainActivity
+    private var isInitialLaunch = true
     
     override fun setupFragmentContent() {
         mainActivity = requireActivity() as MainActivity
         var job: Job? = null
-        var isInitialLaunch = true
         val isIncogKeyboard = get<PreferenceManager>().getBoolean (INCOG_KEYBOARD)
         
         // Adjust UI components for edge to edge
@@ -97,26 +98,28 @@ class TestPasswordFragment : BasePwdResultsFragment() {
             }
         })
         
-        fragmentBinding.topPasswordBox.isVisible = false
-        fragmentBinding.centerPasswordBox.isVisible = true
-        fragmentBinding.scrollView.isVisible = false
+        fragmentBinding.apply {
+            topPasswordBox.isVisible = false
+            centerPasswordBox.isVisible = true
+            scrollView.isVisible = false
+        }
         
         if (isInitialLaunch) {
             fragmentBinding.centerPasswordText.apply {
                 if (isIncogKeyboard) setIncogMode()
                 setOnEditorActionListener { textView, actionId, _ ->
                     if (actionId == EditorInfo.IME_ACTION_DONE) {
-                        textView.text.let {
-                            if (it.isNotEmpty()){
-                                transformToTopTextBox(it)
-                                displayPwdResults(it)
-                                isInitialLaunch = false
-                            }
-                            
-                        }
+                        doAfterTextEnteredFirstTime(textView.text)
                         true
                     }
                     else false
+                }
+                // If text is pasted directly, bypass tapping enter/done on keyboard
+                ViewCompat.setOnReceiveContentListener(this, arrayOf("text/*")) { _, payload ->
+                    if (payload.source == ContentInfoCompat.SOURCE_CLIPBOARD) {
+                        doAfterTextEnteredFirstTime(payload.clip.getItemAt(0)?.coerceToText(requireContext()))
+                    }
+                    payload
                 }
             }
         }
@@ -183,6 +186,21 @@ class TestPasswordFragment : BasePwdResultsFragment() {
     private fun TextInputEditText.setIncogMode() {
         imeOptions = IME_FLAG_NO_PERSONALIZED_LEARNING
         inputType = TYPE_TEXT_VARIATION_PASSWORD
+    }
+    
+    private fun TextInputEditText.doAfterTextEnteredFirstTime(text: CharSequence?) {
+        text?.let {
+            if (it.isNotEmpty()){
+                transformToTopTextBox(it)
+                displayPwdResults(it)
+                isInitialLaunch = false
+                
+                // Detach listeners
+                ViewCompat.setOnReceiveContentListener(this, null, null)
+                setOnEditorActionListener(null)
+            }
+            
+        }
     }
     
     private fun transformToTopTextBox(initialText: CharSequence) {
