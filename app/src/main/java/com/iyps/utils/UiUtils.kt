@@ -52,7 +52,7 @@ class UiUtils {
     companion object : KoinComponent {
         
         private const val ANIM_DURATION = 180L
-        private const val ANIM_SLIDE_OFFSET_DP = 5f
+        private const val ANIM_SLIDE_OFFSET = 20f
         private val ANIM_INTERPOLATOR = FastOutSlowInInterpolator()
         
         fun setAppTheme(selectedTheme: Int) {
@@ -109,17 +109,16 @@ class UiUtils {
                         }
                     }
                 }
-            val slideOffsetPx = ANIM_SLIDE_OFFSET_DP * resources.displayMetrics.density
             
             animate().cancel()
             animate()
                 .alpha(0f)
-                .translationY(-slideOffsetPx)
+                .translationY(-ANIM_SLIDE_OFFSET)
                 .setDuration(ANIM_DURATION)
                 .setInterpolator(ANIM_INTERPOLATOR)
                 .withEndAction {
                     text = newText
-                    translationY = slideOffsetPx // Start pos
+                    translationY = ANIM_SLIDE_OFFSET // Start pos
                     animate()
                         .alpha(1f)
                         .translationY(0f)

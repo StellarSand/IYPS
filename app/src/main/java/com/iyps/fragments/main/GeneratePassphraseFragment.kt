@@ -234,7 +234,7 @@ class GeneratePassphraseFragment : Fragment() {
                 
                 ActivityOptions.makeSceneTransitionAnimation(
                     mainActivity,
-                    fragmentBinding.phraseGeneratedTextView,
+                    fragmentBinding.phraseGeneratedCardView,
                     "gen_details_btn"
                 ).toBundle()
             )

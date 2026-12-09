@@ -208,7 +208,7 @@ class GeneratePasswordFragment : Fragment() {
                 
                 ActivityOptions.makeSceneTransitionAnimation(
                     mainActivity,
-                    fragmentBinding.pwdGeneratedTextView,
+                    fragmentBinding.pwdGeneratedCardView,
                     "gen_details_btn"
                 ).toBundle()
             )
