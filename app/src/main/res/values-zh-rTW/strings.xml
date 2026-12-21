@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~     Copyright (C) 2022-present StellarSand
+  ~
+  ~     This program is free software: you can redistribute it and/or modify
+  ~     it under the terms of the GNU General Public License as published by
+  ~     the Free Software Foundation, either version 3 of the License, or
+  ~     (at your option) any later version.
+  ~
+  ~     This program is distributed in the hope that it will be useful,
+  ~     but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~     GNU General Public License for more details.
+  ~
+  ~     You should have received a copy of the GNU General Public License
+  ~     along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+
+    <!--
+    Ensure proper encoding of characters when translating to other languages.
+    example: ä as \u00E4, é as \u00E9 etc.
+    -->
+
+    <!--Bottom nav view-->
+    <string name="test">測試</string>
+    <string name="generate">產生</string>
+    <string name="password">密碼</string>
+    <string name="passphrase">密碼短語</string>
+    <string name="settings">設定</string>
+
+    <!--#########################################################################################-->
+
+    <!--Test fragment-->
+    <string name="test_your_password">測試您的密碼</string>
+    <string name="copy">複製</string>
+    <string name="share">分享</string>
+    <string name="export">匯出</string>
+    <string name="ten_b_guesses_per_sec">每秒 100 億次猜測</string>
+    <string name="ten_k_guesses_per_sec">每秒 1 萬次猜測</string>
+    <string name="ten_guesses_per_sec">每秒 10 次猜測</string>
+    <string name="hundred_guesses_per_hour">每小時 100 次猜測</string>
+    <string name="strength">強度</string>
+    <string name="worst">極弱</string>
+    <string name="weak">弱</string>
+    <string name="medium">中等</string>
+    <string name="strong">強</string>
+    <string name="excellent">極強</string>
+    <string name="est_time_to_crack">預估破解時間</string>
+    <string name="less_than_sec">不到 1 秒</string>
+    <string name="second">秒</string>
+    <string name="seconds">秒</string>
+    <string name="minute">分鐘</string>
+    <string name="minutes">分鐘</string>
+    <string name="hour">小時</string>
+    <string name="hours">小時</string>
+    <string name="day">天</string>
+    <string name="days">天</string>
+    <string name="month">個月</string>
+    <string name="months">個月</string>
+    <string name="year">年</string>
+    <string name="years">年</string>
+    <string name="centuries">數百年</string>
+    <string name="warning">警告</string>
+    <string name="suggestions">建議</string>
+    <string name="est_guesses_to_crack">預估破解所需猜測次數</string>
+    <string name="order_of_magn">猜測次數的數量級</string>
+    <string name="entropy">熵</string>
+    <string name="bits">位元</string>
+    <string name="match_sequence">比對序列</string>
+    <string name="pattern">\u2022 模式</string>
+    <string name="dict_name">\u2022 字典名稱</string>
+    <string name="rank">\u2022 排名</string>
+    <string name="reversed">\u2022 反轉</string>
+    <string name="substitutions">\u2022 替換</string>
+    <string name="base_token">\u2022 基本字串</string>
+    <string name="repeat_times">\u2022 重複 %1$s 次</string>
+    <string name="sequence_name">\u2022 序列名稱</string>
+    <string name="sequence_size">\u2022 序列長度</string>
+    <string name="ascending">\u2022 遞增</string>
+    <string name="separator">\u2022 分隔符號</string>
+    <string name="graph">\u2022 鍵盤配置</string>
+    <string name="turns">\u2022 轉折次數</string>
+    <string name="shifted_times">\u2022 需按 Shift 的字元：%1$s 個</string>
+    <string name="regex_name">\u2022 正規表示式名稱</string>
+    <string name="statistics">統計</string>
+    <string name="length">長度</string>
+    <string name="unique_chars">不重複字元</string>
+    <string name="uppercase">大寫字母</string>
+    <string name="lowercase">小寫字母</string>
+    <string name="numbers">數字</string>
+    <string name="special_char">特殊字元</string>
+    <string name="spaces">空格</string>
+
+    <!--#########################################################################################-->
+
+    <!--Multi password activity-->
+    <string name="back">返回</string>
+    <string name="view">檢視</string>
+    <string name="sort">排序</string>
+
+    <!--#########################################################################################-->
+
+    <!--Generate fragments-->
+    <string name="generate_multiple">批次產生</string>
+
+    <!--Generate password fragment-->
+    <string name="details">詳細資料</string>
+    <string name="regenerate">重新產生</string>
+    <string name="customize">自訂</string>
+    <string name="ext_chars">擴充字元</string>
+    <string name="avoid_amb_chars">避免易混淆的字元</string>
+    <string name="include_spaces">包含空格</string>
+
+    <!--Generate passphrase fragment-->
+    <string name="words">單字數</string>
+    <string name="wordlist">單字清單</string>
+    <string name="eff_long">EFF 長單字清單</string>
+    <string name="eff_short_1">EFF 短單字清單（好記）</string>
+    <string name="eff_short_2">EFF 短單字清單（容許錯字）</string>
+    <string name="capitalize">首字母大寫</string>
+    <string name="number_position">數字位置</string>
+    <string name="start_of_word">單字開頭</string>
+    <string name="end_of_word">單字結尾</string>
+
+    <!--#########################################################################################-->
+
+    <!--Passphrase details fragment-->
+    <string name="total">總計</string>
+    <string name="per_word">每個單字</string>
+    <string name="avg_word_length">平均單字長度</string>
+    <string name="longest_word">最長單字</string>
+    <string name="longest_word_length">最長單字長度</string>
+    <string name="shortest_word">最短單字</string>
+    <string name="shortest_word_length">最短單字長度</string>
+
+    <!--#########################################################################################-->
+
+    <!--Settings fragment-->
+    <string name="app_version">版本</string>
+    <string name="appearance">外觀</string>
+    <string name="theme">主題</string>
+    <string name="material_you">Material You\n（需重新啟動應用程式）</string>
+    <string name="privacy">隱私權</string>
+    <string name="clear_copied_items_after">自動清除已複製內容的時間</string>
+    <string name="time_15_sec">15 秒</string>
+    <string name="time_30_sec">30 秒</string>
+    <string name="time_45_sec">45 秒</string>
+    <string name="time_1_min">1 分鐘</string>
+    <string name="time_2_mins">2 分鐘</string>
+    <string name="time_5_mins">5 分鐘</string>
+    <string name="block_screenshots">禁止在應用程式內截圖</string>
+    <string name="incognito_keyboard">無痕鍵盤</string>
+    <string name="about">關於</string>
+    <string name="privacy_policy">隱私權政策</string>
+    <string name="report_issue">回報問題</string>
+    <string name="support">支援</string>
+    <string name="view_on_github">在 GitHub 上檢視</string>
+    <string name="third_party_licenses">第三方授權</string>
+
+    <!--#########################################################################################-->
+
+    <!--Custom warnings-->
+    <string name="worst_pass_warning">密碼太簡單，很容易被猜到。</string>
+    <string name="weak_pass_warning">密碼很容易被破解。</string>
+    <string name="medium_pass_warning">密碼強度不足。</string>
+
+    <!--#########################################################################################-->
+
+    <!--Bottom sheet-->
+    <string name="cancel">取消</string>
+    <string name="dismiss">關閉</string>
+    <string name="not_now">稍後再說</string>
+    <string name="done">完成</string>
+    <string name="proceed">繼續</string>
+
+    <!--Developer verification warning-->
+    <string name="dev_verf_warn_desc">Google 已宣布，自 2026/2027 年起，經認證的 Android 裝置上的所有應用程式，其開發者都必須直接向 Google 提交個人身分資料。\n\n由於本應用程式的開發者不同意這項要求，<b>屆時</b>本應用程式可能無法在經認證的 Android 裝置上運作。</string>
+    <string name="solutions">解決方法</string>
+    <string name="do_not_show_again">不再顯示</string>
+
+    <!--Test multiple passwords-->
+    <string name="test_multi_pwds">測試多個密碼</string>
+    <string name="add">新增</string>
+    <string name="select_file">選擇檔案</string>
+
+    <!--Add multiple passwords-->
+    <string name="add_multi_pwds">新增多個密碼</string>
+
+    <!--Theme-->
+    <string name="follow_system">跟隨系統</string>
+    <string name="light">淺色</string>
+    <string name="dark">深色</string>
+
+    <!--#########################################################################################-->
+
+    <!--Snackbars-->
+    <string name="export_success">匯出成功</string>
+    <string name="export_fail">匯出失敗</string>
+    <string name="no_browsers">此裝置未安裝任何瀏覽器</string>
+    <string name="copied_to_clipboard">已複製到剪貼簿</string>
+
+    <!--#########################################################################################-->
+
+    <!--Quick settings tile-->
+    <string name="app_in_use">IYPS 使用中</string>
+
+</resources>
